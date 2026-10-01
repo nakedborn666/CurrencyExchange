@@ -9,6 +9,8 @@ from exceptions.exception_handler import exception_handler
 
 class MyHandler(BaseHTTPRequestHandler):
 
+    timeout = 10
+
 
     def send_response_json(self, code, data):
         body = serialize_data_to_json(data).encode("utf-8")
@@ -87,4 +89,3 @@ class MyHandler(BaseHTTPRequestHandler):
 
 
 
-#python -m http.server 8080 --bind 127.0.0.1
