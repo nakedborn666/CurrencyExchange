@@ -8,7 +8,6 @@ class CurrencyCreateDTO(BaseModel):
     code: str = Field(pattern=r"^[A-Z]{3}$")
     sign: str = Field(min_length=1, max_length=3)
 
-
     @field_validator("code", mode="before")
     @classmethod
     def validate_code(cls, value):

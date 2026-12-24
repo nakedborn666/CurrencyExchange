@@ -1,7 +1,6 @@
 import sqlite3
 
 
-
 class DataBase:
     def __init__(self):
         self.connection = sqlite3.connect("tutorial.db")
@@ -17,7 +16,6 @@ class DataBase:
             )
         """)
 
-
         self.cur.execute("""
             CREATE TABLE IF NOT EXISTS ExchangeRates (
                 ID INTEGER PRIMARY KEY, 
@@ -32,14 +30,13 @@ class DataBase:
             )
         """)
 
-
-    currencies_data = [("RUB", "Russian Ruble", "₽"),
-                       ("USD", "US Dollar", "$"),
-                       ("EUR", "Euro", "€"),
-                       ("JPY", "Yen", "¥"),
-                       ("KZT", "Tenge", "₸")
-                      ]
-
+    currencies_data = [
+        ("RUB", "Russian Ruble", "₽"),
+        ("USD", "US Dollar", "$"),
+        ("EUR", "Euro", "€"),
+        ("JPY", "Yen", "¥"),
+        ("KZT", "Tenge", "₸"),
+    ]
 
     def get_currency_id(self, code):
         self.cur.execute("SELECT id FROM Currencies WHERE code = ?", (code,))
@@ -49,31 +46,27 @@ class DataBase:
         return result[0]
 
     def seed_data(self):
-        sql_query_currencies = "INSERT OR IGNORE INTO Currencies (code, fullname, sign) VALUES (?, ?, ?)"
+        sql_query_currencies = (
+            "INSERT OR IGNORE INTO Currencies (code, fullname, sign) VALUES (?, ?, ?)"
+        )
         self.cur.executemany(sql_query_currencies, self.currencies_data)
         self.connection.commit()
-
 
         rub_id = self.get_currency_id("RUB")
         usd_id = self.get_currency_id("USD")
         eur_id = self.get_currency_id("EUR")
         kzt_id = self.get_currency_id("KZT")
 
-
-        exchangerates_data = [(usd_id, rub_id, 75.93),
-                              (eur_id, usd_id, 1.14),
-                              (eur_id, rub_id, 86.59),
-                              (rub_id, kzt_id, 6.16),
-                              (usd_id, kzt_id, 441.76)
-                              ]
-
+        exchangerates_data = [
+            (usd_id, rub_id, 75.93),
+            (eur_id, usd_id, 1.14),
+            (eur_id, rub_id, 86.59),
+            (rub_id, kzt_id, 6.16),
+            (usd_id, kzt_id, 441.76),
+        ]
 
         sql_query_exchangerates = "INSERT OR IGNORE INTO ExchangeRates (BaseCurrencyId, TargetCurrencyId, Rate) VALUES (?, ?, ?)"
 
-
         self.cur.executemany(sql_query_exchangerates, exchangerates_data)
 
-
         self.connection.commit()
-
-

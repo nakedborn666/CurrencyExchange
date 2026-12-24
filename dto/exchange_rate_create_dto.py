@@ -2,6 +2,7 @@ from pydantic import BaseModel, ConfigDict, Field, field_validator, model_valida
 from decimal import Decimal
 from exceptions.exceptions import NullFormFieldError
 
+
 class ExchangeRateCreateDTO(BaseModel):
     model_config = ConfigDict(str_strip_whitespace=True)
     baseCurrencyCode: str = Field(pattern=r"^[A-Z]{3}$")

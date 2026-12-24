@@ -13,7 +13,7 @@ def serialize_data_to_json(data):
     if isinstance(data, BaseModel):
         data = data.model_dump()
     elif isinstance(data, list):
-        data = [elem.model_dump() if isinstance(elem, BaseModel) else elem for elem in data]
+        data = [
+            elem.model_dump() if isinstance(elem, BaseModel) else elem for elem in data
+        ]
     return json.dumps(data, default=json_default, ensure_ascii=False)
-
-

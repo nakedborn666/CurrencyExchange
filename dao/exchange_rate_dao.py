@@ -2,6 +2,7 @@ from dto.currency_dto import CurrencyDTO
 from dto.exchange_rate_dto import ExchangeRateDTO
 from exceptions.exceptions import ExchangeRateAlreadyExistsError
 import sqlite3
+
 currency_keys = ["id", "name", "code", "sign"]
 
 
@@ -16,10 +17,13 @@ class ExchangeRateDAO:
         target_cur = dict(zip(currency_keys, row[5:9]))
         target_cur_dto = CurrencyDTO(**target_cur)
         rate = row[-1]
-        exchange_rate_dto = ExchangeRateDTO(id=exchange_rate_id, baseCurrency=base_cur_dto,
-                                                targetCurrency=target_cur_dto, rate=rate)
+        exchange_rate_dto = ExchangeRateDTO(
+            id=exchange_rate_id,
+            baseCurrency=base_cur_dto,
+            targetCurrency=target_cur_dto,
+            rate=rate,
+        )
         return exchange_rate_dto
-
 
     def get_all_rates(self):
         select_exchange_rates = self.connection.execute("""SELECT ExchangeRates.id, base.id, base.fullname, base.code, base.sign, target.id, target.fullname, target.code, target.sign, ExchangeRates.rate FROM ExchangeRates
@@ -34,20 +38,21 @@ class ExchangeRateDAO:
             result.append(rate)
         return result
 
-
     def get_rate(self, base_cur_code, target_cur_code):
-        select_exchange_rate = self.connection.execute("""SELECT ExchangeRates.id, base.id, base.fullname, base.code, base.sign, target.id, target.fullname, target.code, target.sign, ExchangeRates.rate FROM ExchangeRates
+        select_exchange_rate = self.connection.execute(
+            """SELECT ExchangeRates.id, base.id, base.fullname, base.code, base.sign, target.id, target.fullname, target.code, target.sign, ExchangeRates.rate FROM ExchangeRates
                 JOIN Currencies as base
                 ON base.id = ExchangeRates.BaseCurrencyId
                 JOIN Currencies as target
                 ON target.id = ExchangeRates.TargetCurrencyId
-                WHERE base.code = ? AND target.code = ?""", (base_cur_code, target_cur_code))
+                WHERE base.code = ? AND target.code = ?""",
+            (base_cur_code, target_cur_code),
+        )
         exchange_rate = select_exchange_rate.fetchone()
         if exchange_rate is None:
             return None
         else:
             return self.get_rate_dto(exchange_rate)
-
 
     def post_exchangerate(self, base_id, target_id, rate):
         exchangerate_data = [base_id, target_id, float(rate)]
@@ -59,7 +64,6 @@ class ExchangeRateDAO:
             if e.sqlite_errorcode == sqlite3.SQLITE_CONSTRAINT_UNIQUE:
                 raise ExchangeRateAlreadyExistsError
             raise
-
 
     def patch_exchangerate(self, base_id, target_id, rate):
         exchangerate_data = [rate, base_id, target_id]

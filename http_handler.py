@@ -8,9 +8,7 @@ from exceptions.exception_handler import exception_handler
 
 
 class MyHandler(BaseHTTPRequestHandler):
-
     timeout = 10
-
 
     def send_response_json(self, code, data):
         body = serialize_data_to_json(data).encode("utf-8")
@@ -20,7 +18,6 @@ class MyHandler(BaseHTTPRequestHandler):
         self.send_header("Access-Control-Allow-Origin", "*")
         self.end_headers()
         self.wfile.write(body)
-
 
     def do_GET(self):
         controller = self.server.controller
@@ -36,7 +33,6 @@ class MyHandler(BaseHTTPRequestHandler):
 
         else:
             self.send_response_json(200, result)
-
 
     def do_POST(self):
         controller = self.server.controller
@@ -56,7 +52,6 @@ class MyHandler(BaseHTTPRequestHandler):
 
         else:
             self.send_response_json(201, result)
-
 
     def do_PATCH(self):
         controller = self.server.controller
@@ -84,8 +79,3 @@ class MyHandler(BaseHTTPRequestHandler):
         self.send_header("Access-Control-Allow-Methods", "GET, POST, PATCH, OPTIONS")
         self.send_header("Access-Control-Allow-Headers", "Content-Type")
         self.end_headers()
-
-
-
-
-

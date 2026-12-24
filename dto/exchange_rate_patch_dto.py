@@ -2,6 +2,7 @@ from pydantic import BaseModel, model_validator
 from exceptions.exceptions import NullFormFieldError
 from decimal import Decimal
 
+
 class ExchangeRatePatchDTO(BaseModel):
     rate: Decimal
 
